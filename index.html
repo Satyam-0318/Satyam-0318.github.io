@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satyam Kumar — CSE (AI-ML) Student</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1220;
+    --panel:#111A2E;
+    --panel-2:#0E1626;
+    --border:#22304A;
+    --text:#E6EAF2;
+    --muted:#8A93A6;
+    --amber:#E8A33D;
+    --mint:#5EEAD4;
+    --mono:'JetBrains Mono', monospace;
+    --display:'Space Grotesk', sans-serif;
+    --body:'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* subtle grid backdrop */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size:40px 40px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{max-width:960px; margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:10;
+    backdrop-filter:blur(10px);
+    background:rgba(11,18,32,0.85);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:16px 24px;}
+  .logo{font-family:var(--mono); font-weight:600; font-size:15px; color:var(--amber);}
+  .logo span{color:var(--muted);}
+  .nav-links{display:flex; gap:28px; font-family:var(--mono); font-size:13px; color:var(--muted);}
+  .nav-links a:hover{color:var(--mint);}
+
+  /* HERO — terminal window */
+  header{padding:90px 0 70px;}
+  .eyebrow{
+    font-family:var(--mono); font-size:13px; color:var(--mint);
+    letter-spacing:0.05em; margin-bottom:18px; display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{content:"●"; color:var(--amber); font-size:10px;}
+
+  .terminal{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px;
+    background:var(--panel-2);
+    border-bottom:1px solid var(--border);
+  }
+  .dot{width:11px; height:11px; border-radius:50%;}
+  .dot.r{background:#FF5F57;} .dot.y{background:#FEBC2E;} .dot.g{background:#28C840;}
+  .term-title{margin-left:12px; font-family:var(--mono); font-size:12px; color:var(--muted);}
+  .term-body{padding:28px 24px 32px; font-family:var(--mono); font-size:14px;}
+  .term-line{color:var(--muted); margin-bottom:6px;}
+  .term-line .prompt{color:var(--mint);}
+  .term-out h1{
+    font-family:var(--display); font-size:clamp(28px,5vw,44px);
+    font-weight:700; color:var(--text); margin:14px 0 6px; line-height:1.15;
+  }
+  .term-out h1 span{color:var(--amber);}
+  .term-out p{color:var(--muted); font-family:var(--body); font-size:15px; max-width:520px; margin-bottom:20px;}
+  .cursor{display:inline-block; width:8px; height:16px; background:var(--amber); animation:blink 1s step-end infinite; vertical-align:middle;}
+  @keyframes blink{50%{opacity:0;}}
+
+  .badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;}
+  .badge{
+    font-family:var(--mono); font-size:12px; color:var(--mint);
+    border:1px solid var(--border); background:var(--panel-2);
+    padding:5px 12px; border-radius:20px;
+  }
+
+  .cta-row{display:flex; gap:14px; margin-top:26px;}
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:11px 20px; border-radius:6px;
+    border:1px solid var(--border); transition:all .15s ease;
+  }
+  .btn.primary{background:var(--amber); color:#1a1204; border-color:var(--amber); font-weight:600;}
+  .btn.primary:hover{background:#f0b155;}
+  .btn.ghost:hover{border-color:var(--mint); color:var(--mint);}
+
+  /* SECTIONS */
+  section{padding:70px 0;}
+  .section-label{
+    font-family:var(--mono); font-size:13px; color:var(--amber);
+    margin-bottom:8px; display:flex; align-items:center; gap:10px;
+  }
+  .section-label .num{color:var(--muted);}
+  h2.section-title{font-family:var(--display); font-size:28px; font-weight:600; margin-bottom:36px;}
+
+  /* SKILLS - import statement style */
+  .import-block{
+    font-family:var(--mono); font-size:14px; background:var(--panel);
+    border:1px solid var(--border); border-radius:10px; padding:24px 28px;
+  }
+  .import-line{margin-bottom:10px; color:var(--text);}
+  .import-line .kw{color:var(--amber);}
+  .import-line .mod{color:var(--mint);}
+  .import-line .cmt{color:var(--muted);}
+
+  /* PROJECTS */
+  .projects-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:20px;}
+  .project-card{
+    background:var(--panel); border:1px solid var(--border); border-radius:10px;
+    overflow:hidden; transition:transform .18s ease, border-color .18s ease;
+    display:flex; flex-direction:column;
+  }
+  .project-card:hover{transform:translateY(-4px); border-color:var(--amber);}
+  .card-tab{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px 16px; background:var(--panel-2); border-bottom:1px solid var(--border);
+    font-family:var(--mono); font-size:12px;
+  }
+  .lang-tag{padding:3px 9px; border-radius:4px; font-size:11px; font-weight:600;}
+  .lang-cpp{background:rgba(232,163,61,0.15); color:var(--amber);}
+  .lang-py{background:rgba(94,234,212,0.15); color:var(--mint);}
+  .status{color:var(--muted);}
+  .status.live::before{content:"● "; color:#28C840;}
+  .status.soon::before{content:"○ "; color:var(--muted);}
+  .card-body{padding:20px 18px; flex:1; display:flex; flex-direction:column;}
+  .card-body h3{font-family:var(--display); font-size:18px; margin-bottom:8px;}
+  .card-body p{color:var(--muted); font-size:14px; flex:1; margin-bottom:16px;}
+  .card-tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;}
+  .tag{font-family:var(--mono); font-size:11px; color:var(--muted); border:1px solid var(--border); padding:3px 8px; border-radius:4px;}
+  .card-link{font-family:var(--mono); font-size:13px; color:var(--amber); display:inline-flex; align-items:center; gap:6px;}
+  .project-card:hover .card-link{color:var(--mint);}
+
+  /* ABOUT */
+  .about-text{max-width:640px; color:var(--muted); font-size:15px;}
+  .about-text strong{color:var(--text); font-weight:600;}
+
+  /* FOOTER */
+  footer{padding:50px 0; border-top:1px solid var(--border); text-align:center;}
+  footer p{font-family:var(--mono); font-size:13px; color:var(--muted);}
+  footer .foot-links{display:flex; justify-content:center; gap:24px; margin-top:14px; font-family:var(--mono); font-size:13px;}
+  footer .foot-links a:hover{color:var(--amber);}
+
+  @media(max-width:600px){
+    .nav-links{display:none;}
+    header{padding:60px 0 50px;}
+    section{padding:50px 0;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">satyam<span>@aiml</span></div>
+    <div class="nav-links">
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#about">about</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap">
+  <div class="eyebrow">STATUS: BUILDING</div>
+  <div class="terminal">
+    <div class="term-bar">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="term-title">satyam — zsh</span>
+    </div>
+    <div class="term-body">
+      <div class="term-line"><span class="prompt">satyam@iilm</span> ~ % whoami</div>
+      <div class="term-out">
+        <h1>Satyam Kumar<span>.</span></h1>
+        <p>2nd-year B.Tech CSE (AI &amp; ML) student at IILM University, Greater Noida — learning to build things with Python, C++, and a growing pile of half-finished side projects.</p>
+      </div>
+      <div class="term-line"><span class="prompt">satyam@iilm</span> ~ % cat stack.txt <span class="cursor"></span></div>
+      <div class="badges">
+        <span class="badge">Python</span>
+        <span class="badge">C++</span>
+        <span class="badge">DSA</span>
+        <span class="badge">scikit-learn</span>
+        <span class="badge">SQLite</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/Satyam-0318" target="_blank">View GitHub →</a>
+        <a class="btn ghost" href="#projects">See projects</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="projects" class="wrap">
+  <div class="section-label"><span class="num">01</span> PROJECTS</div>
+  <h2 class="section-title">Things I've built</h2>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="card-tab">
+        <span class="lang-tag lang-cpp">C++</span>
+        <span class="status live">live</span>
+      </div>
+      <div class="card-body">
+        <h3>DSA Visualizer</h3>
+        <p>Console-based visualizer that animates sorting (Bubble, Selection, Insertion, Merge, Quick) and searching (Linear, Binary) algorithms step-by-step using colored terminal bars.</p>
+        <div class="card-tags">
+          <span class="tag">C++17</span>
+          <span class="tag">Algorithms</span>
+          <span class="tag">Terminal UI</span>
+        </div>
+        <a class="card-link" href="https://github.com/Satyam-0318/dsa-visualizer" target="_blank">github.com/dsa-visualizer →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-tab">
+        <span class="lang-tag lang-py">Python</span>
+        <span class="status soon">in progress</span>
+      </div>
+      <div class="card-body">
+        <h3>Student Result &amp; Attendance System</h3>
+        <p>A CRUD desktop app for managing student records, attendance, and results, backed by SQLite.</p>
+        <div class="card-tags">
+          <span class="tag">Python</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">CRUD</span>
+        </div>
+        <a class="card-link" href="https://github.com/Satyam-0318" target="_blank">coming soon →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-tab">
+        <span class="lang-tag lang-py">Python</span>
+        <span class="status soon">in progress</span>
+      </div>
+      <div class="card-body">
+        <h3>Movie/Book Recommender</h3>
+        <p>Content-based recommendation engine using cosine similarity over a pandas dataset — my first proper ML project.</p>
+        <div class="card-tags">
+          <span class="tag">pandas</span>
+          <span class="tag">scikit-learn</span>
+          <span class="tag">ML</span>
+        </div>
+        <a class="card-link" href="https://github.com/Satyam-0318" target="_blank">coming soon →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-tab">
+        <span class="lang-tag lang-py">Python</span>
+        <span class="status soon">in progress</span>
+      </div>
+      <div class="card-body">
+        <h3>Spam / Sentiment Classifier</h3>
+        <p>Text classification model trained with scikit-learn and NLTK to detect spam or sentiment polarity in messages.</p>
+        <div class="card-tags">
+          <span class="tag">NLTK</span>
+          <span class="tag">scikit-learn</span>
+          <span class="tag">NLP</span>
+        </div>
+        <a class="card-link" href="https://github.com/Satyam-0318" target="_blank">coming soon →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="card-tab">
+        <span class="lang-tag lang-py">Python</span>
+        <span class="status soon">in progress</span>
+      </div>
+      <div class="card-body">
+        <h3>Handwritten Digit Recognition</h3>
+        <p>A CNN trained on the MNIST dataset with TensorFlow/Keras to classify handwritten digits — my first deep learning project.</p>
+        <div class="card-tags">
+          <span class="tag">TensorFlow</span>
+          <span class="tag">Keras</span>
+          <span class="tag">Deep Learning</span>
+        </div>
+        <a class="card-link" href="https://github.com/Satyam-0318" target="_blank">coming soon →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills" class="wrap">
+  <div class="section-label"><span class="num">02</span> SKILLS</div>
+  <h2 class="section-title">import stack</h2>
+  <div class="import-block">
+    <div class="import-line"><span class="kw">from</span> languages <span class="kw">import</span> <span class="mod">Python, CPP</span> <span class="cmt">// primary + secondary at IILM</span></div>
+    <div class="import-line"><span class="kw">from</span> coursework <span class="kw">import</span> <span class="mod">DSA, PPS_II, DCN, EmergingTech</span></div>
+    <div class="import-line"><span class="kw">from</span> ml_toolkit <span class="kw">import</span> <span class="mod">pandas, scikit_learn, TensorFlow</span></div>
+    <div class="import-line"><span class="kw">from</span> tools <span class="kw">import</span> <span class="mod">Git, SQLite, VS_Code</span></div>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <div class="section-label"><span class="num">03</span> ABOUT</div>
+  <h2 class="section-title">A bit more</h2>
+  <p class="about-text">
+    I'm a <strong>B.Tech CSE (AI &amp; ML)</strong> student at <strong>IILM University, Greater Noida</strong>, currently in my 3rd semester.
+    I write <strong>C++</strong> for coursework and DSA practice, and <strong>Python</strong> for everything ML-related.
+    This site tracks projects as I build them — some are finished, some are mid-build, all of them are how I'm learning.
+  </p>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Built by Satyam Kumar — updated as new projects ship.</p>
+    <div class="foot-links">
+      <a href="https://github.com/Satyam-0318" target="_blank">GitHub</a>
+      <a href="mailto:satyamkumar944004@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
